@@ -3,766 +3,1098 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kassandra 2026 — Ghid de Vacanță</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>Kassandra 2026 — Vacanța Vieții</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --sand: #F5EFE0;
-    --sand-dark: #EDE4CC;
-    --sea: #1A7F7A;
-    --sea-light: #D0EDEC;
-    --sea-deep: #0D4E4B;
-    --gold: #C9923A;
-    --gold-light: #F5E4C8;
-    --ink: #1C1C1C;
-    --muted: #6B6355;
-    --white: #FEFCF8;
-  }
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --c1: #0a1628;
+  --c2: #0d3a5c;
+  --c3: #0e6b8a;
+  --c4: #12a8c8;
+  --c5: #7ee8fa;
+  --gold: #e8b84b;
+  --gold2: #f5d78e;
+  --sand: #fdf8f0;
+  --sand2: #f5ece0;
+  --rose: #e07060;
+  --white: #ffffff;
+  --ink: #0f1923;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--c1); color: var(--white); overflow-x: hidden; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+/* ─── CANVAS BG ─── */
+#bgCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 
-  body {
-    background: var(--sand);
-    font-family: 'DM Sans', sans-serif;
-    color: var(--ink);
-    line-height: 1.6;
-  }
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  z-index: 1;
+}
 
-  /* COVER */
-  .cover {
-    min-height: 100vh;
-    background: var(--sea-deep);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 3rem 2rem;
-    position: relative;
-    overflow: hidden;
-  }
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 120% 80% at 50% 120%, rgba(14,107,138,0.7) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 40% at 80% 10%, rgba(232,184,75,0.12) 0%, transparent 50%);
+}
 
-  .cover::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(26,127,122,0.5) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 40% at 20% -10%, rgba(201,146,58,0.15) 0%, transparent 60%);
-  }
+.hero-particles { position: absolute; inset: 0; pointer-events: none; }
 
-  .wave-deco {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 120px;
-    opacity: 0.12;
-  }
+.hero-content {
+  position: relative; z-index: 5;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 900px;
+}
 
-  .cover-eyebrow {
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 300;
-    font-size: 11px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 1.5rem;
-    position: relative;
-  }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,184,75,0.12);
+  border: 1px solid rgba(232,184,75,0.3);
+  color: var(--gold2);
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.25em; text-transform: uppercase;
+  padding: 8px 20px; border-radius: 50px;
+  margin-bottom: 2.5rem;
+  backdrop-filter: blur(10px);
+  animation: fadeDown 1s ease both 0.2s;
+}
 
-  .cover-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3rem, 8vw, 5.5rem);
-    font-weight: 700;
-    color: var(--white);
-    line-height: 1.05;
-    position: relative;
-    margin-bottom: 0.5rem;
-  }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(5rem, 15vw, 12rem);
+  font-weight: 300;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  animation: fadeDown 1s ease both 0.4s;
+}
 
-  .cover-title em {
-    font-style: italic;
-    color: var(--gold);
-  }
+.hero-title .line2 {
+  font-style: italic;
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--gold);
+  display: block;
+  font-size: clamp(4rem, 12vw, 10rem);
+}
 
-  .cover-subtitle {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(1rem, 2.5vw, 1.4rem);
-    color: rgba(255,255,255,0.55);
-    margin-bottom: 2.5rem;
-    position: relative;
-  }
+.hero-meta {
+  display: flex; align-items: center; justify-content: center;
+  gap: 2rem; margin: 3rem 0;
+  animation: fadeDown 1s ease both 0.6s;
+  flex-wrap: wrap;
+}
 
-  .cover-meta {
-    display: flex;
-    gap: 2rem;
-    align-items: center;
-    position: relative;
-  }
+.hero-meta-sep { width: 40px; height: 1px; background: rgba(255,255,255,0.2); }
 
-  .cover-meta-item {
-    text-align: center;
-  }
+.hero-meta-item { text-align: center; }
+.hero-meta-item .val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem; font-weight: 600;
+  color: var(--gold); line-height: 1;
+  display: block;
+}
+.hero-meta-item .lbl {
+  font-size: 9px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: rgba(255,255,255,0.4);
+  display: block; margin-top: 4px;
+}
 
-  .cover-meta-item .num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--white);
-    display: block;
-  }
+.hero-location {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 3rem;
+  animation: fadeDown 1s ease both 0.5s;
+}
 
-  .cover-meta-item .label {
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.45);
-  }
+.hero-cta {
+  display: flex; gap: 1rem; justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeDown 1s ease both 0.8s;
+}
 
-  .cover-divider {
-    width: 1px;
-    height: 40px;
-    background: rgba(255,255,255,0.2);
-  }
+.btn-primary {
+  background: var(--gold);
+  color: var(--ink);
+  border: none; border-radius: 50px;
+  padding: 14px 36px;
+  font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 40px rgba(232,184,75,0.35); }
 
-  /* CONTENT */
-  .content {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 4rem 2rem 6rem;
-  }
+.btn-ghost {
+  background: transparent;
+  color: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50px; padding: 14px 36px;
+  font-size: 13px; letter-spacing: 0.08em; cursor: pointer;
+  transition: all 0.2s; backdrop-filter: blur(10px);
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.5); color: white; }
 
-  /* SECTION TITLE */
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin: 3.5rem 0 1.5rem;
-  }
+.hero-wave {
+  position: absolute; bottom: -2px; left: 0; width: 100%;
+  overflow: hidden; line-height: 0;
+}
+.hero-wave svg { display: block; }
 
-  .section-header::before {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--sand-dark);
-  }
+/* ─── COUNTDOWN ─── */
+.countdown {
+  background: var(--sand);
+  padding: 4rem 2rem;
+  text-align: center;
+  position: relative; z-index: 1;
+}
 
-  .section-header h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.8rem;
-    font-weight: 400;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--muted);
-    white-space: nowrap;
-  }
+.countdown-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 400;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--c3); margin-bottom: 2.5rem;
+}
 
-  .section-header::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--sand-dark);
-  }
+.countdown-row {
+  display: flex; justify-content: center;
+  align-items: flex-start; gap: 0;
+  flex-wrap: wrap;
+}
 
-  /* DAY CARDS */
-  .day-card {
-    background: var(--white);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 2px 20px rgba(13,78,75,0.07);
-  }
+.cd-block {
+  padding: 0 2rem;
+  position: relative;
+}
+.cd-block:not(:last-child)::after {
+  content: ':';
+  position: absolute; right: -2px; top: 8px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; color: rgba(10,79,110,0.25);
+}
 
-  .day-header {
-    background: var(--sea-deep);
-    padding: 1.25rem 1.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
+.cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 700; color: var(--c2);
+  line-height: 1; display: block;
+  transition: transform 0.15s;
+}
+.cd-num.pop { transform: scale(1.15); color: var(--gold); }
+.cd-label {
+  font-size: 9px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: #94a3b8;
+  margin-top: 6px;
+}
 
-  .day-date {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.9rem;
-    color: var(--gold);
-  }
+/* ─── DAYS ─── */
+.days-section {
+  background: var(--sand);
+  padding: 0 0 6rem;
+  position: relative; z-index: 1;
+}
 
-  .day-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--white);
-  }
+.days-header {
+  text-align: center; padding: 5rem 2rem 4rem;
+}
+.days-header .sub {
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--c3);
+  margin-bottom: 1rem; display: block;
+}
+.days-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400; color: var(--ink);
+  line-height: 1.05;
+}
+.days-header h2 em { font-style: italic; color: var(--c3); }
 
-  .day-badge {
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    background: rgba(255,255,255,0.1);
-    padding: 4px 10px;
-    border-radius: 20px;
-  }
+.days-wrap {
+  max-width: 1000px; margin: 0 auto;
+  padding: 0 1.5rem;
+}
 
-  .day-body {
-    padding: 1.5rem 1.75rem;
-  }
+/* day card */
+.dc {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+  opacity: 0; transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.dc.in { opacity: 1; transform: none; }
 
-  .activity {
-    display: grid;
-    grid-template-columns: 52px 24px 1fr;
-    gap: 0 12px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--sand);
-    align-items: start;
-  }
+.dc-left {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 32px;
+}
 
-  .activity:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
-  }
+.dc-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem; font-weight: 700;
+  line-height: 1; color: var(--sand2);
+  transition: color 0.3s;
+}
+.dc:hover .dc-num { color: var(--c4); }
 
-  .act-time {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    padding-top: 3px;
-    text-align: right;
-  }
+.dc-day {
+  font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: #b0bec5;
+  margin-top: -4px;
+}
 
-  .act-icon {
-    width: 24px;
-    height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 1px;
-  }
+.dc-line {
+  width: 1px; flex: 1; min-height: 40px;
+  background: linear-gradient(to bottom, var(--c4), transparent);
+  margin-top: 12px; opacity: 0.3;
+}
 
-  .act-icon svg {
-    width: 16px;
-    height: 16px;
-    stroke: var(--sea);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+.dc-card {
+  background: var(--white);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 2px 24px rgba(10,30,60,0.06);
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+.dc-card:hover {
+  box-shadow: 0 20px 60px rgba(10,30,60,0.14);
+  transform: translateY(-6px);
+}
 
-  .act-name {
-    font-weight: 500;
-    font-size: 0.9rem;
-    color: var(--ink);
-    margin-bottom: 2px;
-  }
+.dc-top {
+  height: 6px;
+  background: var(--grad, linear-gradient(90deg, var(--c3), var(--c4)));
+}
 
-  .act-desc {
-    font-size: 0.82rem;
-    color: var(--muted);
-    line-height: 1.55;
-  }
+.dc-head {
+  padding: 1.5rem 2rem 1.25rem;
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 1rem;
+  border-bottom: 1px solid #f1f5f9;
+}
 
-  .tag {
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 20px;
-    margin-top: 5px;
-  }
+.dc-date {
+  font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--c3);
+  margin-bottom: 6px; font-weight: 500;
+}
+.dc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.7rem; font-weight: 600;
+  color: var(--ink); line-height: 1.1;
+}
+.dc-icon { font-size: 2.8rem; flex-shrink: 0; }
 
-  .tag-tip { background: var(--gold-light); color: #8B5E1A; }
-  .tag-rez { background: var(--sea-light); color: var(--sea-deep); }
+.dc-body { padding: 1.25rem 2rem 1.75rem; }
 
-  /* FOOD SECTION */
-  .food-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 12px;
-    margin-top: 0.5rem;
-  }
+.act {
+  display: grid;
+  grid-template-columns: 54px 6px 1fr;
+  gap: 0 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f8fafc;
+  align-items: start;
+}
+.act:last-child { border-bottom: none; }
 
-  .food-card {
-    background: var(--white);
-    border-radius: 12px;
-    padding: 1rem 1.1rem;
-    border-left: 3px solid var(--gold);
-    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
-  }
+.act-t {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.08em; color: #94a3b8;
+  text-align: right; padding-top: 4px;
+}
+.act-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--c4); margin-top: 6px;
+  flex-shrink: 0;
+}
+.act-dot.g { background: var(--gold); }
+.act-dot.r { background: var(--rose); }
 
-  .food-card .name {
-    font-family: 'Playfair Display', serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
+.act-n { font-size: 0.88rem; font-weight: 500; color: var(--ink); margin-bottom: 3px; }
+.act-d { font-size: 0.78rem; color: #64748b; line-height: 1.55; }
+.act-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
 
-  .food-card .desc {
-    font-size: 0.78rem;
-    color: var(--muted);
-    line-height: 1.45;
-  }
+.tg {
+  font-size: 10px; padding: 2px 10px;
+  border-radius: 20px; font-weight: 500;
+}
+.tg-a { background: #ecfdf5; color: #065f46; }
+.tg-b { background: #eff6ff; color: #1e40af; }
+.tg-c { background: #fffbeb; color: #92400e; }
 
-  /* TIPS BOX */
-  .tips-box {
-    background: var(--sea-deep);
-    color: var(--white);
-    border-radius: 16px;
-    padding: 2rem 2.25rem;
-    margin-top: 3rem;
-  }
+/* ─── PARALLAX QUOTE ─── */
+.quote-section {
+  min-height: 50vh;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1;
+}
+.quote-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #0a1628 0%, #0d3a5c 50%, #0a2a1a 100%);
+}
+.quote-overlay {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(14,107,138,0.3) 0%, transparent 70%);
+}
+.quote-content {
+  position: relative; z-index: 2;
+  text-align: center; padding: 4rem 2rem;
+  max-width: 800px;
+}
+.quote-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-style: italic; font-weight: 300;
+  color: var(--white); line-height: 1.3;
+  margin-bottom: 2rem;
+}
+.quote-text span { color: var(--gold); }
+.quote-attr {
+  font-size: 11px; letter-spacing: 0.25em;
+  text-transform: uppercase; color: rgba(255,255,255,0.3);
+}
 
-  .tips-box h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.2rem;
-    font-style: italic;
-    color: var(--gold);
-    margin-bottom: 1.25rem;
-  }
+/* ─── FOOD ─── */
+.food-section {
+  background: var(--ink);
+  padding: 7rem 1.5rem;
+  position: relative; overflow: hidden; z-index: 1;
+}
+.food-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(14,107,138,0.15) 0%, transparent 60%);
+}
 
-  .tips-list {
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 12px;
-  }
+.sec-head { text-align: center; margin-bottom: 4rem; }
+.sec-head .sub {
+  font-size: 10px; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1rem; display: block;
+}
+.sec-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 400; color: var(--white);
+}
+.sec-head h2 em { color: var(--gold); font-style: italic; }
 
-  .tips-list li {
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: rgba(255,255,255,0.8);
-    padding-left: 18px;
-    position: relative;
-  }
+.food-scroll {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  max-width: 1000px; margin: 0 auto;
+}
 
-  .tips-list li::before {
-    content: '›';
-    position: absolute;
-    left: 0;
-    color: var(--gold);
-    font-size: 1rem;
-    line-height: 1.3;
-  }
+.fc {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 1.75rem 1.5rem;
+  cursor: default; position: relative; overflow: hidden;
+  transition: all 0.4s ease;
+  opacity: 0; transform: translateY(30px);
+}
+.fc.in { opacity: 1; transform: none; }
+.fc::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(232,184,75,0.05) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.fc:hover { border-color: rgba(232,184,75,0.25); transform: translateY(-8px); }
+.fc:hover::before { opacity: 1; }
 
-  /* MAP HINT */
-  .map-row {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 12px;
-    margin-top: 0.5rem;
-  }
+.fc-emoji { font-size: 3rem; display: block; margin-bottom: 1.25rem; }
+.fc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 600;
+  color: var(--white); margin-bottom: 8px;
+}
+.fc-desc { font-size: 0.78rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
 
-  .map-pin {
-    background: var(--white);
-    border-radius: 12px;
-    padding: 0.9rem 1.1rem;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    box-shadow: 0 1px 8px rgba(0,0,0,0.05);
-  }
+/* ─── BEACHES ─── */
+.beaches-section {
+  background: var(--sand);
+  padding: 7rem 1.5rem;
+  position: relative; z-index: 1;
+}
 
-  .pin-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--sea);
-    margin-top: 5px;
-    flex-shrink: 0;
-  }
+.beach-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px; max-width: 1000px; margin: 0 auto;
+}
 
-  .pin-name {
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--ink);
-    margin-bottom: 2px;
-  }
+.bc {
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(10,30,60,0.08);
+  transition: all 0.4s ease;
+  opacity: 0; transform: translateY(30px);
+  background: white;
+}
+.bc.in { opacity: 1; transform: none; }
+.bc:hover { transform: translateY(-10px); box-shadow: 0 24px 60px rgba(10,30,60,0.18); }
 
-  .pin-dist {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
+.bc-top {
+  height: 130px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.bc-top .ripple {
+  position: absolute; inset: 0;
+  overflow: hidden;
+}
+.bc-top .ripple::after {
+  content: '';
+  position: absolute;
+  width: 200%; height: 200%;
+  top: 30%; left: -50%;
+  border-radius: 40%;
+  background: rgba(255,255,255,0.08);
+  animation: ripple 6s linear infinite;
+}
+@keyframes ripple {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
 
-  /* FOOTER */
-  .footer {
-    background: var(--sea-deep);
-    text-align: center;
-    padding: 2.5rem;
-    color: rgba(255,255,255,0.4);
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-  }
+.bc-km {
+  position: absolute; top: 12px; right: 14px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  color: white; font-size: 10px;
+  padding: 3px 10px; border-radius: 20px;
+}
+.bc-emo { font-size: 3.2rem; position: relative; z-index: 2; }
 
-  .footer span {
-    color: var(--gold);
-  }
+.bc-body { padding: 1.25rem 1.5rem 1.5rem; }
+.bc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--ink); margin-bottom: 6px;
+}
+.bc-desc { font-size: 0.78rem; color: #64748b; line-height: 1.55; margin-bottom: 12px; }
+.bc-stars { display: flex; align-items: center; gap: 6px; }
+.stars-gold { color: #f59e0b; font-size: 13px; letter-spacing: 1px; }
+.stars-count { font-size: 11px; color: #94a3b8; }
 
-  @media print {
-    .cover { min-height: auto; padding: 4rem 2rem; }
-    .day-card { break-inside: avoid; }
-    body { background: white; }
-  }
+/* ─── TIPS ─── */
+.tips-section {
+  background: var(--ink);
+  padding: 7rem 1.5rem;
+  position: relative; z-index: 1;
+}
+.tips-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 100% 50% at 50% 50%, rgba(14,107,138,0.12) 0%, transparent 70%);
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px; max-width: 1000px; margin: 0 auto;
+}
+
+.ti {
+  padding: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s;
+}
+.ti:hover { border-color: rgba(232,184,75,0.2); background: rgba(232,184,75,0.04); }
+
+.ti-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem; font-weight: 700;
+  color: rgba(232,184,75,0.15); line-height: 1;
+  margin-bottom: 12px; display: block;
+}
+.ti-text { font-size: 0.8rem; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+/* ─── FOOTER ─── */
+.footer {
+  background: #060e1a;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 300; font-style: italic;
+  color: var(--gold); margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+.footer-line {
+  width: 60px; height: 1px;
+  background: rgba(232,184,75,0.3);
+  margin: 1.5rem auto;
+}
+
+.footer-text {
+  font-size: 11px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.2);
+}
+
+.footer-greek {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-style: italic;
+  color: rgba(255,255,255,0.15);
+  margin-top: 2rem;
+}
+
+/* ─── PROGRESS ─── */
+#progress {
+  position: fixed; top: 0; left: 0; height: 2px;
+  background: linear-gradient(90deg, var(--c4), var(--gold), var(--rose));
+  z-index: 9999; width: 0; transition: width 0.05s linear;
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100; padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.4s ease;
+}
+.nav.scrolled {
+  background: rgba(10,22,40,0.85);
+  backdrop-filter: blur(20px);
+  padding: 1rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-style: italic;
+  color: var(--gold); font-weight: 600;
+}
+
+.nav-links {
+  display: flex; gap: 2rem;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.5); text-decoration: none;
+  font-size: 11px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+
+/* ─── FLOATING ─── */
+.float-el {
+  position: fixed; pointer-events: none;
+  font-size: 2.2rem; z-index: 1000;
+  animation: floatUp 2.5s ease-out forwards;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(-250px) scale(0.4) rotate(720deg); }
+}
+
+/* ─── ANIMS ─── */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .food-scroll { grid-template-columns: repeat(2, 1fr); }
+  .beach-row { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: repeat(2, 1fr); }
+  .dc { grid-template-columns: 60px 1fr; gap: 12px; }
+  .dc-num { font-size: 3.5rem; }
+  .dc-body { padding: 1rem 1.25rem 1.5rem; }
+  .dc-head { padding: 1.25rem 1.25rem 1rem; }
+  .nav-links { display: none; }
+}
+
+@media (max-width: 480px) {
+  .food-scroll { grid-template-columns: 1fr; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .cd-block { padding: 0 1rem; }
+}
 </style>
 </head>
 <body>
 
-<!-- COVER -->
-<div class="cover">
-  <svg class="wave-deco" viewBox="0 0 1200 120" preserveAspectRatio="none" fill="white">
-    <path d="M0,60 C200,100 400,20 600,60 C800,100 1000,20 1200,60 L1200,120 L0,120 Z"/>
-    <path d="M0,80 C150,40 350,110 600,80 C850,50 1050,110 1200,80 L1200,120 L0,120 Z" opacity="0.5"/>
-  </svg>
-  <p class="cover-eyebrow">Ghid de vacanță · Grecia</p>
-  <h1 class="cover-title">Kassandra<br><em>2026</em></h1>
-  <p class="cover-subtitle">Peninsula Halkidiki · Nea Potidea</p>
-  <div class="cover-meta">
-    <div class="cover-meta-item">
-      <span class="num">20</span>
-      <span class="label">Iulie</span>
+<div id="progress"></div>
+<canvas id="bgCanvas"></canvas>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">Kassandra '26</div>
+  <div class="nav-links">
+    <a href="#itinerariu">Itinerariu</a>
+    <a href="#mancare">Mâncare</a>
+    <a href="#plaje">Plaje</a>
+    <a href="#sfaturi">Sfaturi</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-particles" id="particles"></div>
+
+  <div class="hero-content">
+    <div class="badge">
+      <span>✦</span>
+      <span>Grecia · Halkidiki · Nea Potidea</span>
+      <span>✦</span>
     </div>
-    <div class="cover-divider"></div>
-    <div class="cover-meta-item">
-      <span class="num">6</span>
-      <span class="label">Nopți</span>
+
+    <h1 class="hero-title">
+      Kassandra
+      <span class="line2">2026</span>
+    </h1>
+
+    <p class="hero-location">Peninsula Halkidiki &mdash; 20 iulie · 6 nopți · marea Egee</p>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="val">20</span>
+        <span class="lbl">Iulie</span>
+      </div>
+      <div class="hero-meta-sep"></div>
+      <div class="hero-meta-item">
+        <span class="val">6</span>
+        <span class="lbl">Nopți</span>
+      </div>
+      <div class="hero-meta-sep"></div>
+      <div class="hero-meta-item">
+        <span class="val">26°</span>
+        <span class="lbl">Celsius</span>
+      </div>
+      <div class="hero-meta-sep"></div>
+      <div class="hero-meta-item">
+        <span class="val">6</span>
+        <span class="lbl">Plaje</span>
+      </div>
     </div>
-    <div class="cover-divider"></div>
-    <div class="cover-meta-item">
-      <span class="num">26</span>
-      <span class="label">Iulie</span>
+
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('itinerariu').scrollIntoView({behavior:'smooth'})">
+        Vezi Itinerariul ↓
+      </button>
+      <button class="btn-ghost" onclick="document.getElementById('plaje').scrollIntoView({behavior:'smooth'})">
+        Plajele Vacanței
+      </button>
     </div>
+  </div>
+
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,50 C180,90 360,10 540,50 C720,90 900,10 1080,50 C1260,90 1380,30 1440,50 L1440,100 L0,100 Z" fill="#fdf8f0"/>
+      <path d="M0,70 C240,30 480,100 720,70 C960,40 1200,100 1440,70 L1440,100 L0,100 Z" fill="#fdf8f0" opacity="0.6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="countdown" id="countdown">
+  <p class="countdown-title">Timp rămas până la decolare ✈️</p>
+  <div class="countdown-row">
+    <div class="cd-block"><span class="cd-num" id="cd-d">--</span><div class="cd-label">Zile</div></div>
+    <div class="cd-block"><span class="cd-num" id="cd-h">--</span><div class="cd-label">Ore</div></div>
+    <div class="cd-block"><span class="cd-num" id="cd-m">--</span><div class="cd-label">Minute</div></div>
+    <div class="cd-block"><span class="cd-num" id="cd-s">--</span><div class="cd-label">Secunde</div></div>
   </div>
 </div>
 
-<!-- CONTENT -->
-<div class="content">
-
-  <div class="section-header"><h2>Itinerariu zi cu zi</h2></div>
-
-  <!-- DAY 1 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Luni, 20 iulie</div>
-        <div class="day-title">Sosire &amp; prima scaldă</div>
-      </div>
-      <div class="day-badge">Ziua 1</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">după-amiază</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-        <div>
-          <p class="act-name">Instalare la cazare</p>
-          <p class="act-desc">Câteva minute de mers până la canal — caice de pescari, port mic, atmosfera tipic grecească. Luați-vă timp să vă odihniți după drum.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">17:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Plaja Nea Potidea</p>
-          <p class="act-desc">Prima scaldă — apă liniștită, perfectă după drum. Plajă lungă, nisipoasă, direct lângă cazare.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">20:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <div>
-          <p class="act-name">Cina la Marina Seafood</p>
-          <p class="act-desc">Chiar în Nea Potidea, cu vedere la Golful Thermaikos. Cel mai apreciat restaurant de pește din zonă — 4.6★ din 3.800+ recenzii. Pește proaspăt la grătar, fructe de mare, vin local.</p>
-          <span class="tag tag-rez">Rezervare recomandată</span>
-        </div>
-      </div>
-    </div>
+<!-- DAYS -->
+<section class="days-section" id="itinerariu">
+  <div class="days-header">
+    <span class="sub">Zi cu zi</span>
+    <h2>Itinerariul <em>perfect</em></h2>
   </div>
 
-  <!-- DAY 2 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Marți, 21 iulie</div>
-        <div class="day-title">Plaja sălbatică Possidi</div>
+  <div class="days-wrap">
+
+    <!-- D1 -->
+    <div class="dc" id="dc1">
+      <div class="dc-left">
+        <div class="dc-num">01</div>
+        <div class="dc-day">Luni</div>
+        <div class="dc-line"></div>
       </div>
-      <div class="day-badge">Ziua 2</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">9:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <div>
-          <p class="act-name">Drum spre Possidi Beach (~25 km)</p>
-          <p class="act-desc">Plecare dimineața devreme — în timpul săptămânii e liniștit. Parcați la 1 km și mergeți pe jos până la vârf.</p>
-          <span class="tag tag-tip">Ia apă, mâncare, umbreluță — plajă sălbatică</span>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#0e6b8a,#12a8c8,#7ee8fa)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Luni · 20 Iulie 2026</div>
+            <div class="dc-title">Sosire &amp; Prima Scaldă</div>
+          </div>
+          <span class="dc-icon">🏠</span>
         </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">9:30–15:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Possidi Beach — capul peninsulei Kassandra</p>
-          <p class="act-desc">Una dintre cele mai frumoase plaje din Kassandra. Nisip fin, apă turcoaz, gratuită, fără facilități. 4.6★ din 2.500+ recenzii. Feriți-vă de curenți la cap.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">15:30</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <div>
-          <p class="act-name">Masă la tavernele din Possidi</p>
-          <p class="act-desc">Vassilas sau Sidera — pește proaspăt la prețuri corecte, cu vedere directă la mare.</p>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">după-amiază</span><div class="act-dot"></div><div><p class="act-n">Instalare la cazare</p><p class="act-d">Port mic cu caice de pescari la câțiva pași. Lăsați bagajele și respirați — sunteți în Grecia!</p></div></div>
+          <div class="act"><span class="act-t">17:00</span><div class="act-dot"></div><div><p class="act-n">🌊 Prima scaldă — Plaja Nea Potidea</p><p class="act-d">Apă liniștită, perfectă după drumul lung. Plajă lungă și nisipoasă la 2 minute de cazare.</p></div></div>
+          <div class="act"><span class="act-t">20:00</span><div class="act-dot g"></div><div><p class="act-n">🐟 Cina la Marina Seafood</p><p class="act-d">Cu vedere la Golful Thermaikos. Pește proaspăt la grătar, caracatiță, fructe de mare. Unul dintre cele mai bune din Grecia.</p><div class="act-tags"><span class="tg tg-b">📞 Rezervare recomandată</span><span class="tg tg-c">⭐ 4.6 · 3800+ recenzii</span></div></div></div>
         </div>
       </div>
     </div>
+
+    <!-- D2 -->
+    <div class="dc" id="dc2">
+      <div class="dc-left">
+        <div class="dc-num">02</div>
+        <div class="dc-day">Marți</div>
+        <div class="dc-line"></div>
+      </div>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#0ea5e9,#38bdf8,#bae6fd)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Marți · 21 Iulie 2026</div>
+            <div class="dc-title">Plaja Sălbatică Possidi</div>
+          </div>
+          <span class="dc-icon">🌊</span>
+        </div>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">9:00</span><div class="act-dot"></div><div><p class="act-n">🚗 Drum spre Possidi (~25 km)</p><p class="act-d">Plecare devreme — în săptămână e liniștit. Parcați la 1 km și mergeți pe jos până la capăt.</p><div class="act-tags"><span class="tg tg-c">⚠️ Ia apă, mâncare, umbreluță</span></div></div></div>
+          <div class="act"><span class="act-t">9:30–15:00</span><div class="act-dot"></div><div><p class="act-n">🏝 Possidi Beach — capul peninsulei</p><p class="act-d">Nisip fin, apă turcoaz, plajă gratuită și sălbatică. Feriți-vă de curenți la vârf.</p><div class="act-tags"><span class="tg tg-c">⭐ 4.6 · 2500+ recenzii</span></div></div></div>
+          <div class="act"><span class="act-t">15:30</span><div class="act-dot g"></div><div><p class="act-n">🍽 Taverna Vassilas sau Sidera</p><p class="act-d">Pește proaspăt la prețuri corecte, direct cu vedere la mare din Possidi.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D3 -->
+    <div class="dc" id="dc3">
+      <div class="dc-left">
+        <div class="dc-num">03</div>
+        <div class="dc-day">Miercuri</div>
+        <div class="dc-line"></div>
+      </div>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#d97706,#f59e0b,#fde68a)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Miercuri · 22 Iulie 2026</div>
+            <div class="dc-title">Afitos — Satul de Poveste</div>
+          </div>
+          <span class="dc-icon">🏛</span>
+        </div>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">10:00</span><div class="act-dot g"></div><div><p class="act-n">🗺 Afitos (Athytos) — sat medieval</p><p class="act-d">Alei pietruite, case din piatră, priveliște panoramică la Egee. Atmosferă de secol XIX perfect conservată. Bis. Sf. Dimitrios.</p><div class="act-tags"><span class="tg tg-c">🌅 Dimineața — mai răcoros</span></div></div></div>
+          <div class="act"><span class="act-t">12:00</span><div class="act-dot g"></div><div><p class="act-n">☕ Cafea grecească Thea Thalassa</p><p class="act-d">Frappe sau freddo espresso cu priveliște la Marea Egee. O experiență în sine.</p></div></div>
+          <div class="act"><span class="act-t">14:00</span><div class="act-dot"></div><div><p class="act-n">🏖 Plaja Kallithea (~3 km)</p><p class="act-d">Nisip fin, apă cristalină turcoaz. Una din cele mai frumoase amenajate din Kassandra.</p><div class="act-tags"><span class="tg tg-c">⭐ 4.4 · 1800+ recenzii</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D4 -->
+    <div class="dc" id="dc4">
+      <div class="dc-left">
+        <div class="dc-num">04</div>
+        <div class="dc-day">Joi</div>
+        <div class="dc-line"></div>
+      </div>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#059669,#10b981,#6ee7b7)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Joi · 23 Iulie 2026</div>
+            <div class="dc-title">Anthoula's &amp; Paliouri</div>
+          </div>
+          <span class="dc-icon">🌿</span>
+        </div>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">10:00</span><div class="act-dot"></div><div><p class="act-n">🏖 Paliouri Beach (~40 km)</p><p class="act-d">Cea mai votată plajă de pe Kassandra. Nisip auriu, apă puțin adâncă, golf protejat.</p><div class="act-tags"><span class="tg tg-c">⭐ 4.4 · 2800+ recenzii</span></div></div></div>
+          <div class="act"><span class="act-t">14:00</span><div class="act-dot g"></div><div><p class="act-n">🍽 Anthoula's Traditional Food — Kriopigi</p><p class="act-d">Taverna sub un copac uriaș. Giouvetsi, feta cu miere și susan, soutzoukakia. Bucătărie ecologică locală, ingrediente de sezon.</p><div class="act-tags"><span class="tg tg-b">📞 Rezervare obligatorie</span><span class="tg tg-c">⭐ 4.5 · 1400+ recenzii</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D5 -->
+    <div class="dc" id="dc5">
+      <div class="dc-left">
+        <div class="dc-num">05</div>
+        <div class="dc-day">Vineri</div>
+        <div class="dc-line"></div>
+      </div>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#7c3aed,#a78bfa,#ddd6fe)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Vineri · 24 Iulie 2026</div>
+            <div class="dc-title">Nea Fokea &amp; Hanioti Noapte</div>
+          </div>
+          <span class="dc-icon">🏰</span>
+        </div>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">10:00</span><div class="act-dot" style="background:#a78bfa"></div><div><p class="act-n">🏛 Turnul Bizantin — Nea Fokea</p><p class="act-d">Turn medieval rar, drept pe malul mării. Rezervație naturală, fotogenic, intrare gratuită.</p></div></div>
+          <div class="act"><span class="act-t">11:30</span><div class="act-dot"></div><div><p class="act-n">🏖 Plaja Nea Fokea (~20 km)</p><p class="act-d">Apă turcoaz retrasă, recomandată de localnici. Liniște veritabilă, departe de aglomerație.</p></div></div>
+          <div class="act"><span class="act-t">20:00</span><div class="act-dot r"></div><div><p class="act-n">🎉 Seara în Hanioti</p><p class="act-d">Baruri pe plajă, muzică live, promenadă la mare. Garry's King of Gyros pentru cina rapidă și legendară.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D6 -->
+    <div class="dc" id="dc6">
+      <div class="dc-left">
+        <div class="dc-num">06</div>
+        <div class="dc-day">Sâmbătă</div>
+        <div class="dc-line"></div>
+      </div>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#b45309,#f59e0b,#fde68a)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Sâmbătă · 25 Iulie 2026</div>
+            <div class="dc-title">Agios Nikolaos — Bijuteria</div>
+          </div>
+          <span class="dc-icon">💎</span>
+        </div>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">9:00</span><div class="act-dot g"></div><div><p class="act-n">🚗 Agios Nikolaos Beach (~45 km)</p><p class="act-d">Drum neasfaltat și abrupt — parcați pe deal, coborâți 10 min pe jos. Umbra pinilor dispare după 11.</p><div class="act-tags"><span class="tg tg-c">🌲 Plecare devreme — obligatoriu</span></div></div></div>
+          <div class="act"><span class="act-t">9:30–15:00</span><div class="act-dot g"></div><div><p class="act-n">🏝 Plajă sălbatică de vis</p><p class="act-d">Nisip fin, umbre de pini direct pe plajă, apă ca în Maldive. Nicio facilitate — adu absolut tot cu tine.</p><div class="act-tags"><span class="tg tg-c">⭐ 4.6 · 700+ recenzii</span></div></div></div>
+          <div class="act"><span class="act-t">20:00</span><div class="act-dot r"></div><div><p class="act-n">🔥 Ultima cină mare — Zorbas Hanioti</p><p class="act-d">Pește la grătar, caracatiță, vin grecesc. Atmosferă de sâmbătă seara la malul mării.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D7 -->
+    <div class="dc" id="dc7">
+      <div class="dc-left">
+        <div class="dc-num">07</div>
+        <div class="dc-day">Duminică</div>
+      </div>
+      <div class="dc-card">
+        <div class="dc-top" style="--grad: linear-gradient(90deg,#be185d,#f43f5e,#fda4af)"></div>
+        <div class="dc-head">
+          <div>
+            <div class="dc-date">Duminică · 26 Iulie 2026</div>
+            <div class="dc-title">Rămas Bun, Egee ✈️</div>
+          </div>
+          <span class="dc-icon">🌅</span>
+        </div>
+        <div class="dc-body">
+          <div class="act"><span class="act-t">9:00</span><div class="act-dot r"></div><div><p class="act-n">🌅 Ultima scaldă — Nea Potidea</p><p class="act-d">Dimineața e liniștită, apa calmă, plaja goală. Cel mai bun rămas-bun de la Marea Egee.</p></div></div>
+          <div class="act"><span class="act-t">12:00</span><div class="act-dot g"></div><div><p class="act-n">🛍 Suveniruri de acasă</p><p class="act-d">Miere din Agia Paraskevi, ulei de măsline, tsipouro local — de la Proodos Market sau portul mic.</p></div></div>
+        </div>
+      </div>
+    </div>
+
   </div>
+</section>
 
-  <!-- DAY 3 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Miercuri, 22 iulie</div>
-        <div class="day-title">Afitos — satul de poveste</div>
-      </div>
-      <div class="day-badge">Ziua 3</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">10:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Afitos (Athytos) — sat medieval</p>
-          <p class="act-desc">Alei pietruite, case din piatră și cărămidă, priveliște panoramică la Egee. Atmosferă de secol XIX perfect conservată. Vizitați Biserica Sf. Dimitrios.</p>
-          <span class="tag tag-tip">Dimineața devreme — mai răcoros și mai liniștit</span>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">12:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <div>
-          <p class="act-name">Cafea grecească cu priveliște</p>
-          <p class="act-desc">Thea Thalassa sau o cafenea locală în piațeta satului. Frappe sau freddo espresso cu vedere la Egee — o experiență în sine.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">14:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Plaja Kallithea (~3 km de Afitos)</p>
-          <p class="act-desc">Nisip fin, apă cristalină turcoaz, 4.4★ din 1.800+ recenzii. Zonă cu șezlonguri și zonă liberă. Una din cele mai frumoase plaje amenajate de pe Kassandra.</p>
-        </div>
-      </div>
-    </div>
+<!-- QUOTE -->
+<section class="quote-section">
+  <div class="quote-bg"></div>
+  <div class="quote-overlay"></div>
+  <div class="quote-content">
+    <p class="quote-text">
+      "Marea nu va cere niciodată<br>
+      <span>de ce ai venit —</span><br>
+      te va primi întotdeauna."
+    </p>
+    <p class="quote-attr">✦ Spiritul Egeei ✦</p>
   </div>
+</section>
 
-  <!-- DAY 4 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Joi, 23 iulie</div>
-        <div class="day-title">Anthoula's &amp; Paliouri Beach</div>
-      </div>
-      <div class="day-badge">Ziua 4</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">10:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Paliouri Beach</p>
-          <p class="act-desc">Cea mai votată plajă de pe Kassandra de turisti (4.4★, 2.800+ recenzii). Nisip auriu, apă puțin adâncă, perfectă pentru înot lejer și familii. Golf mic, protejat.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">14:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <div>
-          <p class="act-name">Anthoula's Traditional Food — Kriopigi</p>
-          <p class="act-desc">Taverna sub un copac uriaș imens, cu mese în aer liber. 4.5★ din 1.400+ recenzii. Bucătărie ecologică locală — încearcă giouvetsi, feta cu miere și susan, soutzoukakia cu cartofi lemon.</p>
-          <span class="tag tag-rez">Rezervare obligatorie — se umple rapid</span>
-        </div>
-      </div>
-    </div>
+<!-- FOOD -->
+<section class="food-section" id="mancare">
+  <div class="sec-head">
+    <span class="sub">Bucătăria grecească</span>
+    <h2>De gustat <em>neapărat</em></h2>
   </div>
-
-  <!-- DAY 5 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Vineri, 24 iulie</div>
-        <div class="day-title">Nea Fokea &amp; viață de noapte</div>
-      </div>
-      <div class="day-badge">Ziua 5</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">10:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-        <div>
-          <p class="act-name">Turnul Bizantin din Nea Fokea</p>
-          <p class="act-desc">Turn medieval rar, drept pe malul mării. Rezervație naturală, fotogenic, intrare gratuită. Unul din puținele obiective istorice de pe Kassandra accesibil și interesant.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">11:30</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Plaja Nea Fokea</p>
-          <p class="act-desc">Apă turcoaz cristalină, mai retrasă față de plajele aglomerate. Recomandată de localnici. Acces direct din sat.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">20:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
-        <div>
-          <p class="act-name">Seara în Hanioti sau Kallithea</p>
-          <p class="act-desc">Cele mai animate stațiuni noaptea din Kassandra — baruri pe plajă, muzică live, promenadă la mare, cocktailuri. Garry's the King of Gyros pentru cina rapidă.</p>
-        </div>
-      </div>
-    </div>
+  <div class="food-scroll">
+    <div class="fc"><span class="fc-emoji">🐙</span><p class="fc-name">Grilled Octopus</p><p class="fc-desc">Caracatiță la grătar cu lămâie și ulei de măsline — la orice tavernă pe mal</p></div>
+    <div class="fc"><span class="fc-emoji">🍝</span><p class="fc-name">Giouvetsi</p><p class="fc-desc">Paste cu vită la cuptor, gătite lent — specialitatea de la Anthoula's Kriopigi</p></div>
+    <div class="fc"><span class="fc-emoji">🧀</span><p class="fc-name">Saganaki</p><p class="fc-desc">Brânză kefalograviera prăjită, cu miere sau roșii și ardei capia</p></div>
+    <div class="fc"><span class="fc-emoji">🍉</span><p class="fc-name">Feta cu Pepene</p><p class="fc-desc">Combinația clasică de vară — simplă, răcoritoare și perfect grecească</p></div>
+    <div class="fc"><span class="fc-emoji">🥙</span><p class="fc-name">Souvlaki / Gyros</p><p class="fc-desc">Zilnic de la Garry's King of Gyros în Hanioti — legendar în zonă</p></div>
+    <div class="fc"><span class="fc-emoji">🍮</span><p class="fc-name">Kazandibi</p><p class="fc-desc">Desert cu lapte ars la fund — de origine turcească-grecească, de neratat</p></div>
+    <div class="fc"><span class="fc-emoji">☕</span><p class="fc-name">Freddo Espresso</p><p class="fc-desc">Ritualul de dimineață la mare — cafeaua grecească rece, servită cu gheață</p></div>
+    <div class="fc"><span class="fc-emoji">🍯</span><p class="fc-name">Baklava cu Înghețată</p><p class="fc-desc">Foietaj cu nuci și miere servit cald cu înghețată de vanilie</p></div>
   </div>
+</section>
 
-  <!-- DAY 6 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Sâmbătă, 25 iulie</div>
-        <div class="day-title">Agios Nikolaos — bijuteria ascunsă</div>
-      </div>
-      <div class="day-badge">Ziua 6</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">9:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <div>
-          <p class="act-name">Drum spre Agios Nikolaos Beach</p>
-          <p class="act-desc">Drum neasfaltat și abrupt — parcați pe deal și coborâți ~10 minute pe jos. Drum anevoios, dar cu totul altă lume jos.</p>
-          <span class="tag tag-tip">Plecare devreme — umbra pinilor dispare după ora 11</span>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">9:30–15:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Agios Nikolaos — plajă sălbatică</p>
-          <p class="act-desc">4.6★ din 700+ recenzii. Nisip fin, umbra pinilor direct pe plajă, apă cristalină. Comparat de turiști cu insulele exotice. Nicio facilitate — adu absolut tot cu tine.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">20:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
-        <div>
-          <p class="act-name">Ultima cină — Zorbas Hanioti</p>
-          <p class="act-desc">Pește la grătar și fructe de mare, atmosferă animată de sâmbătă seara. Ultima cină mare a vacanței.</p>
-        </div>
-      </div>
-    </div>
+<!-- BEACHES -->
+<section class="beaches-section" id="plaje">
+  <div class="sec-head" style="--c:var(--ink)">
+    <span class="sub" style="color:var(--c3)">Unde ne scăldăm</span>
+    <h2 style="color:var(--ink)">Plajele <em style="color:var(--c3)">vacanței</em></h2>
   </div>
-
-  <!-- DAY 7 -->
-  <div class="day-card">
-    <div class="day-header">
-      <div>
-        <div class="day-date">Duminică, 26 iulie</div>
-        <div class="day-title">Ultima dimineață &amp; plecare</div>
-      </div>
-      <div class="day-badge">Ziua 7</div>
-    </div>
-    <div class="day-body">
-      <div class="activity">
-        <span class="act-time">9:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <div>
-          <p class="act-name">Ultima scaldă la Nea Potidea</p>
-          <p class="act-desc">Plaja din fața cazării — dimineața e liniștită, apa calmă. Cel mai bun rămas-bun de la Egee.</p>
-        </div>
-      </div>
-      <div class="activity">
-        <span class="act-time">12:00</span>
-        <div class="act-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div>
-        <div>
-          <p class="act-name">Cumpărături de dus acasă</p>
-          <p class="act-desc">Miere din Agia Paraskevi, ulei de măsline local, ouzo sau tsipouro. De la Proodos Market (chiar în Nea Potidea) sau magazinele din portul mic.</p>
-        </div>
-      </div>
-    </div>
+  <div class="beach-row">
+    <div class="bc"><div class="bc-top" style="background:linear-gradient(135deg,#0a4f6e,#0e7490)"><div class="ripple"></div><span class="bc-km">0 km</span><span class="bc-emo">🏖</span></div><div class="bc-body"><p class="bc-name">Nea Potidea</p><p class="bc-desc">Chiar lângă cazare. Liniștită, perfectă pentru dimineți și seri de neuitat la apus.</p><div class="bc-stars"><span class="stars-gold">★★★★</span><span class="stars-count">locală</span></div></div></div>
+    <div class="bc"><div class="bc-top" style="background:linear-gradient(135deg,#0c4a6e,#0ea5e9)"><div class="ripple"></div><span class="bc-km">~25 km</span><span class="bc-emo">🌊</span></div><div class="bc-body"><p class="bc-name">Possidi Beach</p><p class="bc-desc">Sălbatică, gratuită, la capul peninsulei. Apă turcoaz, nisip fin, nicio facilitate.</p><div class="bc-stars"><span class="stars-gold">★★★★★</span><span class="stars-count">4.6 · 2500+ rec.</span></div></div></div>
+    <div class="bc"><div class="bc-top" style="background:linear-gradient(135deg,#0e7490,#22d3ee)"><div class="ripple"></div><span class="bc-km">~25 km</span><span class="bc-emo">🏝</span></div><div class="bc-body"><p class="bc-name">Kallithea Beach</p><p class="bc-desc">Nisip fin, apă cristalină. Zonă amenajată cu șezlonguri și zonă liberă.</p><div class="bc-stars"><span class="stars-gold">★★★★</span><span class="stars-count">4.4 · 1800+ rec.</span></div></div></div>
+    <div class="bc"><div class="bc-top" style="background:linear-gradient(135deg,#0369a1,#7dd3fc)"><div class="ripple"></div><span class="bc-km">~20 km</span><span class="bc-emo">🗼</span></div><div class="bc-body"><p class="bc-name">Nea Fokea</p><p class="bc-desc">Retrasă, recomandată de localnici. Lângă Turnul Bizantin medieval.</p><div class="bc-stars"><span class="stars-gold">★★★★</span><span class="stars-count">4.3 · 300+ rec.</span></div></div></div>
+    <div class="bc"><div class="bc-top" style="background:linear-gradient(135deg,#065f46,#34d399)"><div class="ripple"></div><span class="bc-km">~40 km</span><span class="bc-emo">🌅</span></div><div class="bc-body"><p class="bc-name">Paliouri Beach</p><p class="bc-desc">Cea mai votată din Kassandra. Golf protejat, apă adâncime mică.</p><div class="bc-stars"><span class="stars-gold">★★★★</span><span class="stars-count">4.4 · 2800+ rec.</span></div></div></div>
+    <div class="bc"><div class="bc-top" style="background:linear-gradient(135deg,#7c2d12,#ea580c)"><div class="ripple"></div><span class="bc-km">~45 km</span><span class="bc-emo">💎</span></div><div class="bc-body"><p class="bc-name">Agios Nikolaos</p><p class="bc-desc">Bijuteria secretă. Pini direct pe nisip, apă ca în Maldive. Drum dificil — merită tot.</p><div class="bc-stars"><span class="stars-gold">★★★★★</span><span class="stars-count">4.6 · 700+ rec.</span></div></div></div>
   </div>
+</section>
 
-  <!-- FOOD -->
-  <div class="section-header"><h2>De mâncat neapărat</h2></div>
-  <div class="food-grid">
-    <div class="food-card">
-      <p class="name">Grilled octopus</p>
-      <p class="desc">Caracatiță la grătar cu lămâie și ulei de măsline — la orice tavernă pe mal</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Giouvetsi</p>
-      <p class="desc">Paste cu vită la cuptor, gătite lent — specialitatea de la Anthoula's</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Saganaki</p>
-      <p class="desc">Brânză kefalograviera prăjită, cu miere sau roșii și ardei</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Feta cu pepene</p>
-      <p class="desc">Combinația grecească clasică de vară — simplă și perfectă</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Souvlaki / Gyros</p>
-      <p class="desc">Zilnic, de la Garry's the King of Gyros în Hanioti — cel mai bun din zonă</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Kazandibi</p>
-      <p class="desc">Desert cu lapte ars la fund, de origine turcească-grecească — de neratat</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Frappe / Freddo</p>
-      <p class="desc">Cafeaua rece grecească — ritualul zilnic de dimineață la mare</p>
-    </div>
-    <div class="food-card">
-      <p class="name">Baklava cu înghețată</p>
-      <p class="desc">La orice cafenea — foietaj cu nuci și miere, servit cald cu înghețată</p>
-    </div>
+<!-- TIPS -->
+<section class="tips-section" id="sfaturi">
+  <div class="sec-head">
+    <span class="sub">De știut</span>
+    <h2>Sfaturi <em>practice</em></h2>
   </div>
-
-  <!-- PLAJE -->
-  <div class="section-header"><h2>Plajele vacanței</h2></div>
-  <div class="map-row">
-    <div class="map-pin"><div class="pin-dot"></div><div><p class="pin-name">Nea Potidea</p><p class="pin-dist">0 km · lângă cazare</p></div></div>
-    <div class="map-pin"><div class="pin-dot"></div><div><p class="pin-name">Kallithea Beach</p><p class="pin-dist">~25 km · nisip fin, 4.4★</p></div></div>
-    <div class="map-pin"><div class="pin-dot"></div><div><p class="pin-name">Possidi Beach</p><p class="pin-dist">~25 km · sălbatică, 4.6★</p></div></div>
-    <div class="map-pin"><div class="pin-dot"></div><div><p class="pin-name">Nea Fokea Beach</p><p class="pin-dist">~20 km · retrasă, 4.3★</p></div></div>
-    <div class="map-pin"><div class="pin-dot"></div><div><p class="pin-name">Paliouri Beach</p><p class="pin-dist">~40 km · pentru familii, 4.4★</p></div></div>
-    <div class="map-pin"><div class="pin-dot"></div><div><p class="pin-name">Agios Nikolaos</p><p class="pin-dist">~45 km · secretă, 4.6★</p></div></div>
+  <div class="tips-grid" style="max-width:1000px;margin:0 auto;">
+    <div class="ti"><span class="ti-num">01</span><p class="ti-text">Rezervați Marina Seafood și Anthoula's din prima zi — ambele se umplu rapid în sezon</p></div>
+    <div class="ti"><span class="ti-num">02</span><p class="ti-text">La Possidi și Agios Nikolaos luați apă, mâncare și umbreluță — plaje sălbatice fără facilități</p></div>
+    <div class="ti"><span class="ti-num">03</span><p class="ti-text">Plecați înainte de 9:30 spre plajele populare — umbra și locurile bune se ocupă rapid</p></div>
+    <div class="ti"><span class="ti-num">04</span><p class="ti-text">Lidl Nea Moudania (~9 km) — cele mai mici prețuri din zonă, deschis 7–22 în fiecare zi</p></div>
+    <div class="ti"><span class="ti-num">05</span><p class="ti-text">Super Market Jimmy's în Nea Potidea — deschis 7–24 non-stop, 7 zile. Totul la îndemână</p></div>
+    <div class="ti"><span class="ti-num">06</span><p class="ti-text">Mașina e obligatorie — distanțele sunt 20–45 km. Fără mașină pierzi jumătate din vacanță</p></div>
+    <div class="ti"><span class="ti-num">07</span><p class="ti-text">La Possidi parcați la 1 km și mergeți pe jos — drumul cu mașina până la capăt e periculos</p></div>
+    <div class="ti"><span class="ti-num">08</span><p class="ti-text">Miere din Agia Paraskevi și tsipouro local — cumpărați direct de la producători</p></div>
   </div>
+</section>
 
-  <!-- TIPS -->
-  <div class="tips-box">
-    <h3>Sfaturi practice</h3>
-    <ul class="tips-list">
-      <li>Rezervați Marina Seafood și Anthoula's din prima zi — sunt mereu pline</li>
-      <li>La plajele sălbatice (Possidi, Agios Nikolaos) luați apă, mâncare și umbreluță</li>
-      <li>Plecați spre plajele populare înainte de 9:30 în weekend</li>
-      <li>Lidl Nea Moudania (~9 km) — cele mai mici prețuri din zonă, deschis 7–22</li>
-      <li>Supermarketul Jimmy's din Nea Potidea e deschis 7–24, 7 zile din 7</li>
-      <li>Mașina e necesară — distanțele între plaje sunt 20–45 km</li>
-      <li>Tsipouro local (rachiu de struguri) — cumpărați de la producători locali</li>
-      <li>Parcați la 1 km de Possidi și mergeți pe jos — drumul de mașină e dificil</li>
-    </ul>
-  </div>
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">Kassandra</div>
+  <div class="footer-line"></div>
+  <p class="footer-text">Halkidiki · Grecia · Iulie 2026 · Vacanța Vieții</p>
+  <p class="footer-greek">Καλό ταξίδι — drum bun!</p>
+</footer>
 
-</div>
+<script>
+// ── CANVAS PARTICLES ──
+const canvas = document.getElementById('bgCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
 
-<div class="footer">
-  Vacanță de neuitat · <span>Kassandra, Halkidiki</span> · Iulie 2026
-</div>
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
 
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.r = Math.random() * 1.5 + 0.3;
+    this.vx = (Math.random() - 0.5) * 0.2;
+    this.vy = -Math.random() * 0.4 - 0.1;
+    this.alpha = Math.random() * 0.5 + 0.1;
+    this.da = (Math.random() - 0.5) * 0.003;
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.alpha += this.da;
+    if (this.alpha < 0.05 || this.alpha > 0.7) this.da *= -1;
+    if (this.y < -10 || this.x < -10 || this.x > W + 10) this.reset();
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(126,232,250,${this.alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+  const scrollY = window.scrollY;
+  const heroH = document.getElementById('hero').offsetHeight;
+  if (scrollY < heroH + 200) {
+    particles.forEach(p => { p.update(); p.draw(); });
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ── COUNTDOWN ──
+function tick() {
+  const target = new Date('2026-07-20T08:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    ['cd-d','cd-h','cd-m','cd-s'].forEach((id, i) => {
+      document.getElementById(id).textContent = ['🎉','🌊','☀️','🐙'][i];
+    });
+    return;
+  }
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  const vals = [d,h,m,s];
+  const ids = ['cd-d','cd-h','cd-m','cd-s'];
+  const prev = ids.map(id => document.getElementById(id).textContent);
+  vals.forEach((v, i) => {
+    const el = document.getElementById(ids[i]);
+    const str = String(v).padStart(2,'0');
+    if (prev[i] !== str) {
+      el.textContent = str;
+      el.classList.add('pop');
+      setTimeout(() => el.classList.remove('pop'), 200);
+    }
+  });
+}
+setInterval(tick, 1000); tick();
+
+// ── SCROLL EFFECTS ──
+const nav = document.getElementById('nav');
+const prog = document.getElementById('progress');
+
+window.addEventListener('scroll', () => {
+  const sy = window.scrollY;
+  nav.classList.toggle('scrolled', sy > 80);
+  const total = document.body.scrollHeight - window.innerHeight;
+  prog.style.width = (sy / total * 100) + '%';
+});
+
+// ── INTERSECTION OBSERVER ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.dc, .fc, .bc').forEach(el => obs.observe(el));
+
+// stagger food cards
+document.querySelectorAll('.fc').forEach((el, i) => {
+  el.style.transitionDelay = (i * 60) + 'ms';
+});
+document.querySelectorAll('.bc').forEach((el, i) => {
+  el.style.transitionDelay = (i * 80) + 'ms';
+});
+
+// ── FLOAT EMOJIS ON CLICK ──
+const pool = ['🌊','☀️','🐙','🏖','🇬🇷','🐟','🍋','🫒','🌅','⛵','🐠','🏝','🥂','🎉','🐚'];
+document.addEventListener('click', e => {
+  const card = e.target.closest('.dc-card, .fc, .bc, .ti');
+  if (!card) return;
+  for (let i = 0; i < 3; i++) {
+    setTimeout(() => {
+      const el = document.createElement('div');
+      el.className = 'float-el';
+      el.textContent = pool[Math.floor(Math.random() * pool.length)];
+      el.style.left = (e.clientX + (Math.random()-0.5)*60) + 'px';
+      el.style.top = (e.clientY + (Math.random()-0.5)*30) + 'px';
+      el.style.animationDuration = (2 + Math.random()) + 's';
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 3500);
+    }, i * 120);
+  }
+});
+</script>
 </body>
 </html>
