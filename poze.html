@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kassandra 2026 — Galerie</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#0a1220;--sand:#fdf8f0;--sand2:#f0e8d8;
+  --sea:#0e4f6e;--sea2:#12a8c8;--gold:#e8b84b;--white:#fff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--sand);color:var(--ink);}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,248,240,0.9);backdrop-filter:blur(20px);
+  padding:1rem 2rem;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid rgba(14,79,110,0.08);
+}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:var(--sea);font-weight:600;}
+.nav-back{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--sea);text-decoration:none;
+  transition:gap .2s;
+}
+.nav-back:hover{gap:12px;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(135deg,var(--ink),var(--sea));
+  padding:5rem 2rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(18,168,200,0.3),transparent 70%);
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.5rem,7vw,5rem);font-weight:300;
+  color:var(--white);position:relative;margin-bottom:.75rem;
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero p{font-size:1rem;color:rgba(255,255,255,.45);position:relative;letter-spacing:.05em;}
+
+/* SECTION */
+.section{padding:5rem 1.5rem;}
+.section:nth-child(even){background:var(--white);}
+
+.sec-label{
+  display:flex;align-items:center;gap:1rem;
+  max-width:1060px;margin:0 auto 3rem;
+}
+.sec-label::before,.sec-label::after{
+  content:'';flex:1;height:1px;background:rgba(14,79,110,0.12);
+}
+.sec-label h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,4vw,2.8rem);font-weight:400;
+  color:var(--ink);white-space:nowrap;
+}
+.sec-label h2 em{font-style:italic;color:var(--sea);}
+
+/* BEACH CARDS */
+.beach-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:24px;max-width:1060px;margin:0 auto;
+}
+
+.bcard{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:0 4px 24px rgba(10,30,60,.07);
+  transition:transform .4s ease,box-shadow .4s ease;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease,box-shadow .4s ease;
+}
+.bcard.in{opacity:1;transform:translateY(0);}
+.bcard:hover{transform:translateY(-10px)!important;box-shadow:0 24px 60px rgba(10,30,60,.15);}
+
+.bcard-img{
+  height:220px;overflow:hidden;position:relative;
+}
+.bcard-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+}
+.bcard:hover .bcard-img img{transform:scale(1.08);}
+
+.bcard-badge{
+  position:absolute;top:14px;right:14px;
+  background:rgba(0,0,0,.35);backdrop-filter:blur(8px);
+  color:white;font-size:10px;padding:4px 12px;
+  border-radius:20px;letter-spacing:.08em;
+}
+.bcard-stars{
+  position:absolute;bottom:14px;left:14px;
+  background:rgba(0,0,0,.35);backdrop-filter:blur(8px);
+  color:var(--gold);font-size:12px;padding:4px 10px;
+  border-radius:20px;
+}
+
+.bcard-body{padding:1.4rem 1.5rem 1.75rem;}
+.bcard-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:6px;
+}
+.bcard-dist{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sea2);margin-bottom:10px;font-weight:500;
+}
+.bcard-desc{font-size:.82rem;color:#64748b;line-height:1.65;}
+
+.bcard-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.btag{
+  font-size:10px;padding:3px 10px;border-radius:20px;
+  font-weight:500;background:#ecfdf5;color:#065f46;
+}
+.btag.w{background:#eff6ff;color:#1e40af;}
+.btag.o{background:#fffbeb;color:#92400e;}
+
+/* RESTAURANT CARDS */
+.rest-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:28px;max-width:1060px;margin:0 auto;
+}
+
+.rcard{
+  background:var(--white);border-radius:20px;overflow:hidden;
+  box-shadow:0 4px 24px rgba(10,30,60,.07);
+  transition:all .4s ease;
+  opacity:0;transform:translateY(30px);
+}
+.rcard.in{opacity:1;transform:translateY(0);}
+.rcard:hover{transform:translateY(-10px)!important;box-shadow:0 24px 60px rgba(10,30,60,.15);}
+
+.rcard-img{height:200px;overflow:hidden;position:relative;}
+.rcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.rcard:hover .rcard-img img{transform:scale(1.08);}
+
+.rcard-type{
+  position:absolute;top:14px;left:14px;
+  background:rgba(232,184,75,0.9);backdrop-filter:blur(8px);
+  color:var(--ink);font-size:10px;font-weight:600;
+  padding:4px 12px;border-radius:20px;letter-spacing:.08em;text-transform:uppercase;
+}
+.rcard-rating{
+  position:absolute;bottom:14px;right:14px;
+  background:rgba(0,0,0,.4);backdrop-filter:blur(8px);
+  color:white;font-size:11px;padding:5px 12px;
+  border-radius:20px;display:flex;align-items:center;gap:5px;
+}
+.rcard-rating .star{color:#f59e0b;}
+
+.rcard-body{padding:1.5rem 1.6rem 1.75rem;}
+.rcard-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:700;color:var(--ink);margin-bottom:4px;
+}
+.rcard-loc{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sea);margin-bottom:10px;
+}
+.rcard-desc{font-size:.82rem;color:#64748b;line-height:1.65;margin-bottom:14px;}
+.rcard-dishes{display:flex;gap:6px;flex-wrap:wrap;}
+.dish{
+  background:var(--sand2);color:var(--ink);
+  font-size:11px;padding:4px 12px;border-radius:20px;
+}
+
+/* FOOD VIBES */
+.food-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+  gap:20px;max-width:1060px;margin:0 auto;
+}
+.fcard{
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 4px 20px rgba(10,30,60,.07);
+  position:relative;height:200px;
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s,transform .6s,box-shadow .4s;
+}
+.fcard.in{opacity:1;transform:translateY(0);}
+.fcard:hover{box-shadow:0 20px 50px rgba(10,30,60,.18);transform:translateY(-8px)!important;}
+.fcard img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+.fcard:hover img{transform:scale(1.1);}
+.fcard-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(10,18,32,.85) 0%,transparent 55%);
+}
+.fcard-label{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:1rem 1.25rem;
+}
+.fcard-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:white;margin-bottom:2px;}
+.fcard-desc{font-size:.72rem;color:rgba(255,255,255,.6);line-height:1.4;}
+
+/* FOOTER */
+.footer{
+  background:var(--ink);padding:4rem 2rem;text-align:center;
+}
+.footer p{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.6rem;color:rgba(232,184,75,.4);margin-bottom:.75rem;
+}
+.footer span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.2);}
+
+@media(max-width:600px){
+  .beach-grid,.rest-grid,.food-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">Kassandra '26 — Galerie</div>
+  <a class="nav-back" href="index.html">← Itinerariu</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Plaje &amp; <em>Restaurante</em></h1>
+  <p>Kassandra · Halkidiki · Iulie 2026</p>
+</div>
+
+<!-- BEACHES -->
+<section class="section" id="plaje">
+  <div class="sec-label"><h2>🏖 Plajele <em>noastre</em></h2></div>
+  <div class="beach-grid">
+
+    <div class="bcard">
+      <div class="bcard-img">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Nea Potidea Beach" loading="lazy">
+        <span class="bcard-badge">0 km · cazare</span>
+        <span class="bcard-stars">★★★★ locală</span>
+      </div>
+      <div class="bcard-body">
+        <p class="bcard-name">Nea Potidea Beach</p>
+        <p class="bcard-dist">Chiar lângă cazare</p>
+        <p class="bcard-desc">Plajă lungă și liniștită, perfectă pentru dimineți relaxante și seri la apus. Apa e calmă, ideală pentru înot lejer.</p>
+        <div class="bcard-tags"><span class="btag">Liniștită</span><span class="btag">Nisipoasă</span><span class="btag w">Gratuită</span></div>
+      </div>
+    </div>
+
+    <div class="bcard">
+      <div class="bcard-img">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=600&q=80" alt="Possidi Beach" loading="lazy">
+        <span class="bcard-badge">~25 km · sălbatică</span>
+        <span class="bcard-stars">★★★★★ 4.6</span>
+      </div>
+      <div class="bcard-body">
+        <p class="bcard-name">Possidi Beach</p>
+        <p class="bcard-dist">~25 km · capul peninsulei Kassandra</p>
+        <p class="bcard-desc">Una din cele mai frumoase din Kassandra. Nisip fin alb, apă turcoaz cristalină, total sălbatică și gratuită. Feriți-vă de curenți la cap.</p>
+        <div class="bcard-tags"><span class="btag">Sălbatică</span><span class="btag w">Gratuită</span><span class="btag o">⚠️ Ia apă cu tine</span></div>
+      </div>
+    </div>
+
+    <div class="bcard">
+      <div class="bcard-img">
+        <img src="https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=600&q=80" alt="Kallithea Beach" loading="lazy">
+        <span class="bcard-badge">~25 km</span>
+        <span class="bcard-stars">★★★★ 4.4</span>
+      </div>
+      <div class="bcard-body">
+        <p class="bcard-name">Kallithea Beach</p>
+        <p class="bcard-dist">~25 km · lângă Afitos</p>
+        <p class="bcard-desc">Nisip fin, apă cristalină turcoaz. Zonă cu șezlonguri și umbrelute de închiriat, dar și zonă liberă. Una din cele mai fotogenice din zonă.</p>
+        <div class="bcard-tags"><span class="btag">Amenajată</span><span class="btag">Fotogenică</span><span class="btag w">Șezlonguri</span></div>
+      </div>
+    </div>
+
+    <div class="bcard">
+      <div class="bcard-img">
+        <img src="https://images.unsplash.com/photo-1490031905894-aec3c928e779?w=600&q=80" alt="Nea Fokea Beach" loading="lazy">
+        <span class="bcard-badge">~20 km</span>
+        <span class="bcard-stars">★★★★ 4.3</span>
+      </div>
+      <div class="bcard-body">
+        <p class="bcard-name">Nea Fokea Beach</p>
+        <p class="bcard-dist">~20 km · lângă Turnul Bizantin</p>
+        <p class="bcard-desc">Plajă retrasă și liniștită, recomandată de localnici. Apă turcoaz și puțin aglomerată față de restul stațiunilor. Istoric și natură în același loc.</p>
+        <div class="bcard-tags"><span class="btag">Retrasă</span><span class="btag">Localnică</span><span class="btag w">Turn medieval</span></div>
+      </div>
+    </div>
+
+    <div class="bcard">
+      <div class="bcard-img">
+        <img src="https://images.unsplash.com/photo-1559494007-9f5847c49d94?w=600&q=80" alt="Paliouri Beach" loading="lazy">
+        <span class="bcard-badge">~40 km</span>
+        <span class="bcard-stars">★★★★ 4.4</span>
+      </div>
+      <div class="bcard-body">
+        <p class="bcard-name">Paliouri Beach</p>
+        <p class="bcard-dist">~40 km · cea mai votată din Kassandra</p>
+        <p class="bcard-desc">Nisip auriu, apă puțin adâncă, golf protejat — perfectă pentru familie. Cea mai apreciată de turiști pe toată peninsula Kassandra.</p>
+        <div class="bcard-tags"><span class="btag">Familii</span><span class="btag">Nisip auriu</span><span class="btag w">Golf protejat</span></div>
+      </div>
+    </div>
+
+    <div class="bcard">
+      <div class="bcard-img">
+        <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=600&q=80" alt="Agios Nikolaos Beach" loading="lazy">
+        <span class="bcard-badge">~45 km · secretă</span>
+        <span class="bcard-stars">★★★★★ 4.6</span>
+      </div>
+      <div class="bcard-body">
+        <p class="bcard-name">Agios Nikolaos Beach</p>
+        <p class="bcard-dist">~45 km · bijuteria ascunsă</p>
+        <p class="bcard-desc">Pini direct pe nisip, apă ca în Maldive. Comparat de turiști cu destinații exotice. Drum neasfaltat și abrupt — parcați sus și coborâți 10 min pe jos.</p>
+        <div class="bcard-tags"><span class="btag">Pini pe plajă</span><span class="btag o">⚠️ Drum dificil</span><span class="btag w">Gratuită</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section class="section" id="restaurante">
+  <div class="sec-label"><h2>🍽 Restaurantele <em>noastre</em></h2></div>
+  <div class="rest-grid">
+
+    <div class="rcard">
+      <div class="rcard-img">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Marina Seafood" loading="lazy">
+        <span class="rcard-type">Fructe de Mare</span>
+        <div class="rcard-rating"><span class="star">★</span> 4.6 · 3800+ recenzii</div>
+      </div>
+      <div class="rcard-body">
+        <p class="rcard-name">Marina Seafood</p>
+        <p class="rcard-loc">📍 Nea Potidea · Seara 1</p>
+        <p class="rcard-desc">Unul dintre cele mai apreciate restaurante de pește din zonă. Vedere directă la Golful Thermaikos, pește proaspăt zilnic, atmosferă autentică grecească.</p>
+        <div class="rcard-dishes">
+          <span class="dish">🐟 Pește la grătar</span>
+          <span class="dish">🐙 Caracatiță</span>
+          <span class="dish">🦐 Fructe de mare</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-img">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&q=80" alt="Anthoula Traditional" loading="lazy">
+        <span class="rcard-type">Tradițional Grecesc</span>
+        <div class="rcard-rating"><span class="star">★</span> 4.5 · 1400+ recenzii</div>
+      </div>
+      <div class="rcard-body">
+        <p class="rcard-name">Anthoula's Traditional Food</p>
+        <p class="rcard-loc">📍 Kriopigi · Seara 4</p>
+        <p class="rcard-desc">Taverna sub un copac uriaș, cu mese în aer liber. Bucătărie ecologică locală — ingrediente de sezon direct de la producători. Atmosferă magică seara.</p>
+        <div class="rcard-dishes">
+          <span class="dish">🍝 Giouvetsi</span>
+          <span class="dish">🧀 Feta cu miere</span>
+          <span class="dish">🥩 Soutzoukakia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-img">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Zorbas Restaurant" loading="lazy">
+        <span class="rcard-type">Pește &amp; Grătar</span>
+        <div class="rcard-rating"><span class="star">★</span> 4.4 · 900+ recenzii</div>
+      </div>
+      <div class="rcard-body">
+        <p class="rcard-name">Zorbas — Hanioti</p>
+        <p class="rcard-loc">📍 Hanioti · Ultima cină</p>
+        <p class="rcard-desc">Atmosferă animată de sâmbătă seara. Pește la grătar proaspăt, caracatiță și fructe de mare. Locul perfect pentru ultima cină mare a vacanței.</p>
+        <div class="rcard-dishes">
+          <span class="dish">🔥 Grătar</span>
+          <span class="dish">🐙 Caracatiță</span>
+          <span class="dish">🍷 Vin grecesc</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-img">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Garry Gyros" loading="lazy">
+        <span class="rcard-type">Street Food</span>
+        <div class="rcard-rating"><span class="star">★</span> 4.7 · 2100+ recenzii</div>
+      </div>
+      <div class="rcard-body">
+        <p class="rcard-name">Garry's — King of Gyros</p>
+        <p class="rcard-loc">📍 Hanioti · Oricând</p>
+        <p class="rcard-desc">Legendarul gyros din Hanioti. Porții uriașe, prețuri mici, coadă mereu la ușă — semn că e bun. Obligatoriu cel puțin o dată în vacanță.</p>
+        <div class="rcard-dishes">
+          <span class="dish">🥙 Gyros</span>
+          <span class="dish">🍗 Souvlaki</span>
+          <span class="dish">🥗 Tzatziki</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-img">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Taverna Possidi" loading="lazy">
+        <span class="rcard-type">Tavernă locală</span>
+        <div class="rcard-rating"><span class="star">★</span> 4.4 · 600+ recenzii</div>
+      </div>
+      <div class="rcard-body">
+        <p class="rcard-name">Vassilas Taverna — Possidi</p>
+        <p class="rcard-loc">📍 Possidi · Ziua 2</p>
+        <p class="rcard-desc">Tavernă locală cu vedere directă la mare din Possidi. Pește proaspăt la prețuri corecte, atmosferă relaxată, perfectă după o zi de plajă sălbatică.</p>
+        <div class="rcard-dishes">
+          <span class="dish">🐟 Pește zilnic</span>
+          <span class="dish">🥗 Salată grecească</span>
+          <span class="dish">🍺 Bere rece</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rcard">
+      <div class="rcard-img">
+        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Cafenea Afitos" loading="lazy">
+        <span class="rcard-type">Cafenea</span>
+        <div class="rcard-rating"><span class="star">★</span> 4.6 · 800+ recenzii</div>
+      </div>
+      <div class="rcard-body">
+        <p class="rcard-name">Thea Thalassa — Afitos</p>
+        <p class="rcard-loc">📍 Afitos · Ziua 3</p>
+        <p class="rcard-desc">Cafenea cu priveliște panoramică la Marea Egee, în satul medieval Afitos. Freddo espresso sau frappe cu vedere la orizont — o experiență de neuitat.</p>
+        <div class="rcard-dishes">
+          <span class="dish">☕ Freddo espresso</span>
+          <span class="dish">🧋 Frappe</span>
+          <span class="dish">🍰 Deserturi grecești</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOD VIBE -->
+<section class="section">
+  <div class="sec-label"><h2>🍋 Gusturile <em>Greciei</em></h2></div>
+  <div class="food-grid">
+
+    <div class="fcard">
+      <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500&q=80" alt="Octopus" loading="lazy">
+      <div class="fcard-overlay"></div>
+      <div class="fcard-label"><p class="fcard-name">Grilled Octopus</p><p class="fcard-desc">La orice tavernă pe mal</p></div>
+    </div>
+
+    <div class="fcard">
+      <img src="https://images.unsplash.com/photo-1618160702438-9b02ab6515c9?w=500&q=80" alt="Feta cheese" loading="lazy">
+      <div class="fcard-overlay"></div>
+      <div class="fcard-label"><p class="fcard-name">Saganaki</p><p class="fcard-desc">Brânză prăjită cu miere</p></div>
+    </div>
+
+    <div class="fcard">
+      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80" alt="Gyros" loading="lazy">
+      <div class="fcard-overlay"></div>
+      <div class="fcard-label"><p class="fcard-name">Souvlaki & Gyros</p><p class="fcard-desc">Garry's în Hanioti</p></div>
+    </div>
+
+    <div class="fcard">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=500&q=80" alt="Baklava" loading="lazy">
+      <div class="fcard-overlay"></div>
+      <div class="fcard-label"><p class="fcard-name">Baklava cu Înghețată</p><p class="fcard-desc">Deserturi grecești</p></div>
+    </div>
+
+    <div class="fcard">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=500&q=80" alt="Greek coffee" loading="lazy">
+      <div class="fcard-overlay"></div>
+      <div class="fcard-label"><p class="fcard-name">Freddo Espresso</p><p class="fcard-desc">Ritualul de dimineață</p></div>
+    </div>
+
+    <div class="fcard">
+      <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80" alt="Greek food" loading="lazy">
+      <div class="fcard-overlay"></div>
+      <div class="fcard-label"><p class="fcard-name">Meze grecesc</p><p class="fcard-desc">Aperitive tradiționale</p></div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>Kassandra 2026</p>
+  <span>Halkidiki · Grecia · Iulie 2026</span>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('in'), i * 80);
+    }
+  });
+}, {threshold: 0.1});
+
+document.querySelectorAll('.bcard,.rcard,.fcard').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
